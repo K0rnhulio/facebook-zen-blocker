@@ -1,0 +1,89 @@
+/* Prevent effective scrolling on any element in case FB uses a wrapper */
+*:not(#zen-timer-display) {
+    -ms-overflow-style: none !important;
+    /* IE and Edge */
+    scrollbar-width: none !important;
+    /* Firefox */
+}
+
+*::-webkit-scrollbar {
+    display: none !important;
+}
+
+html,
+body {
+    overflow: hidden !important;
+    height: 100vh !important;
+    position: fixed !important;
+    /* Force lock */
+    width: 100% !important;
+    top: 0 !important;
+    left: 0 !important;
+}
+
+/* Blocking Overlay */
+#zen-blocker-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #1a1a1a;
+    color: #ffffff;
+    z-index: 2147483647;
+    /* Max z-index */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    text-align: center;
+}
+
+#zen-blocker-overlay h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #ff6b6b;
+}
+
+#zen-blocker-overlay p {
+    font-size: 1.2rem;
+    color: #cccccc;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* Timer Display Styles */
+#zen-timer-display {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(26, 26, 26, 0.9);
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 2147483646;
+    /* Just below overlay */
+    pointer-events: none;
+    /* Let clicks pass through */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: color 0.3s ease;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

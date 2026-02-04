@@ -1,0 +1,44 @@
+{
+    "manifest_version": 3,
+    "name": "Facebook Zen Blocker",
+    "version": "1.0",
+    "description": "Limits Facebook usage to 3 minutes per session with a 3-hour cooldown, and restricts access to 14:00-21:00. Disables scrolling.",
+    "permissions": [
+        "storage"
+    ],
+    "host_permissions": [
+        "*://*.facebook.com/*"
+    ],
+    "background": {
+        "scripts": [
+            "background.js"
+        ]
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.facebook.com/*"
+            ],
+            "js": [
+                "timer.js",
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ],
+            "run_at": "document_start"
+        }
+    ],
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "kaching0187@gmail.com",
+            "strict_min_version": "58.0",
+            "update_url": "https://raw.githubusercontent.com/K0rnhulio/facebook-zen-blocker/main/updates.json",
+            "data_collection_permissions": {
+                "required": [
+                    "none"
+                ]
+            }
+        }
+    }
+}

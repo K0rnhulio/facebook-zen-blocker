@@ -1,0 +1,12 @@
+{
+    "addons": {
+        "facebook-zen-blocker@local-dev": {
+            "updates": [
+                {
+                    "version": "1.0",
+                    "update_link": "https://github.com/K0rnhulio/facebook-zen-blocker/releases/download/v1.0/facebook_zen_blocker.xpi"
+                }
+            ]
+        }
+    }
+}
